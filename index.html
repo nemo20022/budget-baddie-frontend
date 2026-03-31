@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Budget Baddie 💰 — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="app.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+ 
+<!-- ════════════ TOPBAR ════════════ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo-icon">
+      <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="7" width="8" height="7" fill="#c4a882"/>
+        <rect x="3" y="3" width="10" height="6" fill="#e8d5b7"/>
+        <rect x="3" y="2" width="3" height="3" fill="#c4a882"/>
+        <rect x="10" y="2" width="3" height="3" fill="#c4a882"/>
+        <rect x="7" y="3" width="2" height="4" fill="#fff"/>
+        <rect x="5" y="4" width="2" height="2" fill="#5c4033"/>
+        <rect x="9" y="4" width="2" height="2" fill="#5c4033"/>
+        <rect x="5" y="4" width="1" height="1" fill="#fff"/>
+        <rect x="9" y="4" width="1" height="1" fill="#fff"/>
+        <rect x="7" y="6" width="2" height="1" fill="#e896a4"/>
+        <rect x="5" y="9" width="6" height="4" fill="#f4b8c1"/>
+        <rect x="6" y="8" width="4" height="2" fill="#e896a4"/>
+        <rect x="7" y="10" width="2" height="1" fill="#8b6f5e"/>
+        <rect x="4" y="13" width="3" height="2" fill="#c4a882"/>
+        <rect x="9" y="13" width="3" height="2" fill="#c4a882"/>
+        <rect x="3" y="14" width="4" height="1" fill="#8b6f5e"/>
+        <rect x="9" y="14" width="4" height="1" fill="#8b6f5e"/>
+      </svg>
+    </div>
+    <div class="app-name">Budget<br/><span>Baddie</span> 💰</div>
+  </div>
+  <div class="topbar-right">
+    <div class="user-pill">
+      <div class="user-dot"></div>
+      <span id="userEmail">loading...</span>
+    </div>
+
+    <!-- ✅ FIX: added onclick -->
+    <button class="btn-logout" onclick="logout()">Logout ↩</button>
+  </div>
+</header>
+ 
+<!-- ════════════ PAGE ════════════ -->
+<main class="page">
+ 
+  <h2 class="greeting">Good morning, <span>Baddie</span> ✨<br/>Here's your cozy corner.</h2>
+  <p id="quoteText" class="quote"></p>
+ 
+  <div class="grid">
+ 
+    <!-- ── YOUR ROOM ── -->
+    <div class="card card-room">
+      <div class="card-title">
+        <span class="icon">🏠</span>
+        Your Room
+      </div>
+ 
+      <div class="room-scene">
+        <div class="wall"></div>
+        <div class="wallpaper"></div>
+        <div class="floor"></div>
+        <div class="window"></div>
+        <div class="cloud1"></div>
+        <div class="desk">
+          <div class="desk-leg1"></div>
+          <div class="desk-leg2"></div>
+        </div>
+        <div class="monitor-stand"></div>
+        <div class="monitor"></div>
+        <div class="plant-pot"></div>
+        <div class="plant-stem"></div>
+        <div class="plant-leaf1"></div>
+        <div class="plant-leaf2"></div>
+        <div class="rug"></div>
+        <div class="coin"></div>
+        <!-- 🎁 REWARD ITEMS (initially hidden) -->
+        <div class="reward-item lamp" id="reward1"></div>
+        <div class="reward-item cat" id="reward2"></div>
+        <div class="reward-item shelf" id="reward3"></div>
+        <div class="reward-item plant2" id="reward4"></div>
+        <div class="reward-item poster" id="reward5"></div>
+      </div>
+ 
+      <div class="room-label">
+        <span id="levelText">🌱 Level 1 Cozy Den</span>
+        <span id="itemsText" class="room-badge">0 items unlocked</span>
+      </div>
+    </div>
+ 
+    <!-- BUDGET OVERVIEW -->
+    <div class="card card-budget">
+      <div class="card-title">
+        <span class="icon">💸</span>
+        Budget Overview
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card income">
+          <div class="stat-icon">💚</div>
+          <div class="stat-label">Monthly<br/>Income</div>
+          <!-- ✅ ID ADDED -->
+          <div class="stat-value" id="incomeText">$0</div>
+        </div>
+
+        <div class="stat-card spent">
+          <div class="stat-icon">🛍️</div>
+          <div class="stat-label">Total<br/>(Essential + Optional)</div>
+          <div class="stat-value" id="spentText">$0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🏠</div>
+          <div class="stat-label">Essential<br/>Spent</div>
+          <div class="stat-value" id="essentialText">$0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🛍️</div>
+          <div class="stat-label">Optional<br/>Spent</div>
+          <div class="stat-value" id="optionalText">$0</div>
+        </div>
+
+        <div class="stat-card balance">
+          <div class="stat-icon">🐾</div>
+          <div class="stat-label">Remaining Balance</div>
+          <div class="stat-value" id="remainingText">$0</div>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="progress-label">
+        <span id="progressPercent">0% spent</span>
+        <span id="budgetLabel">Budget: $0</span>
+      </div>
+    </div>
+
+ 
+    <!-- ADD EXPENSE -->
+    <div class="card card-expense">
+      <div class="card-title">
+        <span class="icon">➕</span>
+        Add Expense
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">💰 Amount</label>
+          <!-- ✅ ID -->
+          <input id="amount" class="form-input" type="number" placeholder="0.00" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">📅 Date</label>
+          <input id="date" class="form-input" type="date" />
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:14px;">
+        <label class="form-label">🏷️ Category</label>
+        <div class="select-wrap">
+          <!-- ✅ ID -->
+          <select id="category" class="form-input form-select">
+            <option value="">Choose a category…</option>
+            <option>food</option>
+            <option>transport</option>
+            <option>home</option>
+            <option>entertainment</option>
+            <option>health</option>
+            <option>shopping</option>
+            <option>other</option>
+          </select>
+        </div>
+              <div class="form-group" style="margin-top:10px;">
+        <label class="form-label">⚖️ Type</label>
+        <div class="select-wrap">
+          <select id="type" class="form-input form-select">
+            <option value="optional">Optional (shopping, food)</option>
+            <option value="essential">Essential (rent, bills)</option>
+          </select>
+        </div>
+      </div>
+      </div>
+      <!-- ✅ FIX: onclick -->
+      <button class="btn-submit btn-pink" onclick="addExpense()">+ Log Expense</button>
+    </div>
+ 
+     <div class="card card-setbudget">
+      <div class="card-title">
+        <span class="icon">🎯</span>
+        Set Budget
+      </div>
+
+      <!-- 💰 INCOME -->
+      <div class="form-group" style="margin-top:14px;">
+        <label class="form-label">💰 Monthly Income ($)</label>
+        <input id="income" class="form-input" type="number" placeholder="e.g. 5000" />
+      </div>
+
+      <!-- 🎯 SPENDING BUDGET -->
+      <div class="form-group" style="margin-top:14px;">
+        <label class="form-label">🎯 Spending Budget ($)</label>
+        <input id="allowance" class="form-input" type="number" placeholder="e.g. 2000" />
+      </div>
+
+      <button class="btn-submit btn-sage" onclick="setBudget()">Save Budget ✓</button>
+
+      <p class="budget-hint">
+        🌿 Tip: Income = all your money. Budget = how much you allow yourself to spend ✨
+      </p>
+    </div>
+
+
+    <!-- ANALYSIS -->
+  <div class="card card-summary">
+    <div class="card-title">
+      <span class="icon">📊</span>
+      Spending Analysis
+    </div>
+
+    <!-- PIE CHART -->
+    <div class="pie-wrap">
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="analysis-box">
+      <div id="analysisText">Analyzing your spending...</div>
+    </div>
+  </div>
+
+  <!-- MONTHLY INSIGHTS -->
+  <div class="card card-insights">
+    <div class="card-title">
+      <span class="icon">📅</span>
+      Monthly Insights
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-row">
+        <span>This Month</span>
+        <span id="thisMonth">$0</span>
+      </div>
+
+      <div class="insight-row">
+        <span>Last Month</span>
+        <span id="lastMonth">$0</span>
+      </div>
+
+      <div class="insight-row highlight">
+        <span>Change</span>
+        <span id="changeText">$0</span>
+      </div>
+
+      <div class="insight-divider"></div>
+
+      <div class="insight-row">
+        <span>Top Category</span>
+        <span id="topCategory">-</span>
+      </div>
+
+      <div class="insight-note" id="insightNote">
+        analyzing your habits...
+      </div>
+    </div>
+  </div>
+
+
+  </div>
+</main>
+<script>
+const API_URL = "https://budget-baddie-production.up.railway.app"; // 🔥 CHANGE THIS
+
+const token = localStorage.getItem("token");
+
+// redirect if not logged in
+if (!token) {
+  window.location.href = "login.html";
+}
+
+function parseJwt(token) {
+  const base64Url = token.split('.')[1];
+  const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  return JSON.parse(atob(base64));
+}
+
+// set user email
+const userData = parseJwt(token);
+document.getElementById("userEmail").textContent = userData.email;
+
+// logout
+function logout() {
+  localStorage.removeItem("token");
+  window.location.href = "login.html";
+}
+
+// set budget
+async function setBudget() {
+  const res = await fetch(API_URL + "/budget", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      income: parseInt(document.getElementById("income").value),
+      allowance: parseInt(document.getElementById("allowance").value)
+    })
+  });
+
+  if (!res.ok) {
+    const err = await res.text();
+    alert("Error saving budget: " + err);
+    return;
+  }
+
+  document.getElementById("income").value = "";
+  document.getElementById("allowance").value = "";
+
+  loadBudget();
+}
+
+// add expense
+async function addExpense() {
+  const res = await fetch(API_URL + "/expenses", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + token,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      amount: parseInt(document.getElementById("amount").value),
+      category_name: document.getElementById("category").value,
+      date: document.getElementById("date").value,
+      type: document.getElementById("type").value
+    })
+  });
+
+  if (!res.ok) {
+    const err = await res.text();
+    alert("Error adding expense: " + err);
+    return;
+  }
+
+  document.getElementById("amount").value = "";
+  document.getElementById("category").value = "";
+  document.getElementById("date").value = "";
+  document.getElementById("type").value = "optional";
+
+  loadBudget();
+}
+
+// load budget
+async function loadBudget() {
+  const res = await fetch(API_URL + "/budget/remaining", {
+    headers: { "Authorization": "Bearer " + token }
+  });
+
+  if (!res.ok) return;
+
+  const data = await res.json();
+
+  if (data.error) return;
+
+  const income = data.income || 0;
+  const essential = data.essential_spent || 0;
+  const optional = data.optional_spent || 0;
+  const remaining = data.remaining || 0;
+
+  const totalSpent = essential + optional;
+
+  document.getElementById("incomeText").textContent = "$" + income;
+  document.getElementById("spentText").textContent = "$" + totalSpent;
+  document.getElementById("remainingText").textContent = "$" + remaining;
+  document.getElementById("essentialText").textContent = "$" + essential;
+  document.getElementById("optionalText").textContent = "$" + optional;
+
+  const budget = data.budget || 0;
+  const percent = budget > 0 ? (optional / budget) * 100 : 0;
+
+  document.getElementById("progressBar").style.width = percent + "%";
+  document.getElementById("progressPercent").textContent = Math.round(percent) + "% spent";
+  document.getElementById("budgetLabel").textContent = "Budget: $" + budget;
+
+    // 🎯 PIE CHART
+  const ctx = document.getElementById("pieChart");
+
+  if (window.myChart) {
+    window.myChart.destroy();
+  }
+
+  window.myChart = new Chart(ctx, {
+    type: "pie",
+    data: {
+      labels: ["Essential", "Optional"],
+      datasets: [{
+        data: [essential, optional],
+        backgroundColor: ["#a8c5a0", "#f4b8c1"],
+        borderWidth: 2
+      }]
+    },
+    options: {
+      plugins: {
+        legend: {
+          labels: {
+            font: {
+              family: "'Press Start 2P'",
+              size: 8
+            }
+          }
+        }
+      }
+    }
+  });
+
+
+  // 🧠 SMART ANALYSIS
+  let message = "";
+  let percentUsed = budget > 0 ? (totalSpent / budget) * 100 : 0;
+
+  if (percentUsed < 50) {
+    message = "🌱 You're doing amazing! You're well under budget.";
+    document.getElementById("analysisText").className = "analysis-good";
+  }
+  else if (percentUsed < 80) {
+    message = "✨ You're doing okay, but keep an eye on spending.";
+    document.getElementById("analysisText").className = "analysis-warn";
+  }
+  else if (percentUsed <= 100) {
+    message = "⚠️ You're close to your limit. Be careful!";
+    document.getElementById("analysisText").className = "analysis-warn";
+  }
+  else {
+    message = "🚨 You went over budget. Time to reset and refocus.";
+    document.getElementById("analysisText").className = "analysis-bad";
+  }
+
+  // extra insight
+  if (optional > essential) {
+    message += " You're spending more on wants than needs 👀";
+  }
+
+  document.getElementById("analysisText").textContent = message;
+
+  
+}
+
+// quote
+async function loadQuote() {
+  const res = await fetch(API_URL + "/quote");
+  const data = await res.json();
+
+  document.getElementById("quoteText").textContent =
+    `"${data.quote}" — ${data.author}`;
+}
+
+// rewards
+async function loadRewards() {
+  const res = await fetch(API_URL + "/rewards", {
+    headers: { "Authorization": "Bearer " + token }
+  });
+
+  const data = await res.json();
+  const stage = data.stage;
+
+  const names = [
+    "Empty Room",
+    "Starter Den",
+    "Cozy Den",
+    "Aesthetic Room",
+    "Dream Space",
+    "Ultimate Baddie Room"
+  ];
+
+  for (let i = 1; i <= stage; i++) {
+    const el = document.getElementById("reward" + i);
+    if (el) el.style.display = "block";
+  }
+
+  document.getElementById("levelText").innerText =
+    `🌱 Level ${stage} ${names[stage]}`;
+
+  document.getElementById("itemsText").innerText =
+    `${stage} item${stage > 1 ? "s" : ""} unlocked`;
+}
+
+async function loadInsights() {
+  const res = await fetch(API_URL + "/insights/monthly", {
+    headers: { "Authorization": "Bearer " + token }
+  });
+
+  const data = await res.json();
+
+  const thisMonth = data.this_month || 0;
+  const lastMonth = data.last_month || 0;
+
+  document.getElementById("thisMonth").textContent = "$" + thisMonth;
+  document.getElementById("lastMonth").textContent = "$" + lastMonth;
+
+  // change
+  const diff = thisMonth - lastMonth;
+  const percent = lastMonth > 0 ? (diff / lastMonth) * 100 : 0;
+
+  let changeText = diff >= 0
+    ? `↑ $${diff} (${Math.round(percent)}%)`
+    : `↓ $${Math.abs(diff)} (${Math.round(percent)}%)`;
+
+  document.getElementById("changeText").textContent = changeText;
+
+  // top category
+  document.getElementById("topCategory").textContent =
+    data.top_category || "-";
+
+  // insight message
+  let note = "";
+
+  if (diff > 0) {
+    note = "You're spending more than last month 📈";
+  } else {
+    note = "Nice! You reduced spending this month 🌿";
+  }
+
+  document.getElementById("insightNote").textContent = note;
+}
+
+// load on start
+loadBudget();
+loadQuote();
+loadRewards();
+loadInsights();
+</script>
+</body>
+</html>
+ 
